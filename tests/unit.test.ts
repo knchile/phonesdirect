@@ -5,6 +5,7 @@ import { allowedTransitions } from "@/lib/constants";
 import { formatK, parseKwacha } from "@/lib/money";
 import { displayPhone, networkOf, normalisePhone, whatsappUrl } from "@/lib/phone";
 import { readSettings } from "@/lib/settings-schema";
+import { explainFailure } from "@/lib/payment-messages";
 import { LipilaGateway } from "@/services/payments/lipila";
 
 describe("money", () => {
@@ -47,6 +48,15 @@ it("survives a broken stored setting", () => {
   const s = readSettings({ phone: "nonsense", storeName: "Kept" });
   expect(s.phone).toBe("260964790638");
   expect(s.storeName).toBe("Kept");
+});
+
+describe("payment failure messages", () => {
+  it("never shows network codes to customers", () => {
+    expect(explainFailure("LOW_BALANCE_OR_PAYEE_LIMIT_REACHED_OR_NOT_ALLOWED")).toMatch(/limit/);
+    expect(explainFailure("User didn't enter the pin.")).toMatch(/PIN/);
+    expect(explainFailure("SOME_NEW_CODE")).not.toMatch(/_/);
+    expect(explainFailure(null)).toBe("");
+  });
 });
 
 describe("Lipila webhook signatures", () => {

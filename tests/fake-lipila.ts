@@ -37,7 +37,7 @@ export class FakeLipila {
         if (amount == null) return send(404, { message: "Not found" });
         if (this.mode === "error500") return send(500, {});
         const status = this.mode === "successful" ? "Successful" : this.mode === "failed" ? "Failed" : "Pending";
-        return send(200, { referenceId: ref, externalId: "MNO-1", status, amount: this.amountOverride ?? amount, currency: "ZMW", ...(status === "Failed" ? { message: "Insufficient balance" } : {}) });
+        return send(200, { referenceId: ref, externalId: "MNO-1", status, amount: this.amountOverride ?? amount, currency: "ZMW", ...(status === "Failed" ? { message: "LOW_BALANCE_OR_PAYEE_LIMIT_REACHED_OR_NOT_ALLOWED" } : {}) });
       }
       send(404, {});
     });

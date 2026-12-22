@@ -20,12 +20,11 @@
 
 Every exchange is stored in `payment_transactions` and shown under "Gateway log" on the order.
 
-## What the adapter assumes
+## Lipila's format
 
-<!-- VERIFY -->
-**Status: not yet confirmed against Lipila's official documentation or a real sandbox account.** The official documentation could not be opened from the build environment. The details below come from the published source of the community SDK [`@cozycodr/lipila`](https://www.npmjs.com/package/@cozycodr/lipila), which is not affiliated with Lipila.
+Checked in December 2026 against Lipila's official documentation at https://docs.lipila.dev (Mobile Money Collections, Collections Status, Webhooks, Webhook Security). **It has not been run against a real Lipila account yet**: that needs your sandbox key and the checklist below.
 
-| Item | Assumed value |
+| Item | Value |
 | --- | --- |
 | Base URL | sandbox `https://api.lipila.dev`, production `https://blz.lipila.io` |
 | Authentication | `x-api-key` header |
@@ -35,15 +34,16 @@ Every exchange is stored in `payment_transactions` and shown under "Gateway log"
 | Statuses | `Pending`, `Successful`, `Failed` |
 | Webhook signature | headers `webhook-id`, `webhook-timestamp`, `webhook-signature: v1,<base64>`; HMAC-SHA256 of `id.timestamp.body` with the base64 secret |
 
-If one of these is wrong, only `src/services/payments/lipila.ts` changes. A wrong assumption fails safely: an unknown status or missing amount is never treated as paid.
+The documentation describes `referenceId` and `identifier` differently on different pages, so the webhook accepts our reference in either field. If Lipila changes something, only `src/services/payments/lipila.ts` changes. It fails safely: an unknown status or missing amount is never treated as paid.
 
 ## What is needed from Lipila
 
-1. A sandbox account and API key, then an approved production account and key. They are separate.
-2. The webhook secret for each environment.
+1. A sandbox account and API key, then an approved production account and key. They are separate: [dashboard.lipila.dev](https://dashboard.lipila.dev) for sandbox, [dashboard.lipila.io](https://dashboard.lipila.io) for live. The key starts with `Lsk` and is under Wallets, view details.
+2. The webhook secret for each environment, under Settings, Webhooks.
 3. Confirmation that both **Airtel Money** and **MTN MoMo** collections are enabled on the account.
 4. Transaction fees and **limits per payment and per day**. This matters: many iPhones may cost more than one wallet payment allows. Enter the limit in Admin, Settings, Payments and larger orders are sent to WhatsApp.
-5. How refunds are made. The dashboard records a refund; it does not send money.
+5. Settlement to your bank account costs K100 for K10,000 to K499,999 at the time of checking, plus Lipila's percentage per collection. Allow for both in your prices.
+6. How refunds are made. The dashboard records a refund; it does not send money.
 
 ## Sandbox checklist
 

@@ -106,7 +106,7 @@ it("lets the customer retry after a failure with a new reference", async () => {
   await O.reconcilePayment((await get(order.id)).payments[0].id);
   let d = await get(order.id);
   expect(d.order.status).toBe("pending_payment");
-  expect(d.payments[0]).toMatchObject({ status: "failed", failureReason: "Insufficient balance" });
+  expect(d.payments[0]).toMatchObject({ status: "failed", failureReason: "LOW_BALANCE_OR_PAYEE_LIMIT_REACHED_OR_NOT_ALLOWED" });
   gw.mode = "pending";
   await pay(order.id);
   d = await get(order.id);

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { OrderProgress } from "@/components/shop/order-progress";
 import { PaymentWait, RetryPayment } from "@/components/shop/payment-wait";
 import { PAYMENT_METHOD_LABEL } from "@/lib/constants";
+import { explainFailure } from "@/lib/payment-messages";
 import { formatK } from "@/lib/money";
 import { displayPhone, whatsappUrl } from "@/lib/phone";
 import { getOrderDetail } from "@/services/orders";
@@ -24,11 +25,11 @@ export default async function Page({ params }: PageProps<"/order/[token]">) {
       {mismatch ? (
         <><h1 className="text-4xl font-semibold sm:text-5xl">We are checking your payment.</h1><p className="mt-4 max-w-lg text-[17px] text-muted">The amount received does not match this order, so a person needs to look at it. Please do not pay again. Message us and quote {order.number}.</p></>
       ) : order.status === "payment_processing" && last ? (
-        <PaymentWait token={order.accessToken} phone={displayPhone(last.payerPhone)} since={last.createdAt.toISOString()} />
+        <PaymentWait token={order.accessToken} phone={displayPhone(last.payerPhone)} since={last.createdAt.toISOString()} mtn={last.method === "mtn_momo"} />
       ) : order.status === "pending_payment" ? (
         <>
           <h1 className="text-4xl font-semibold sm:text-5xl">{last ? "The payment did not go through." : "Complete your payment."}</h1>
-          <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-muted">{last?.failureReason && last.status === "failed" ? `The network said: ${last.failureReason.replace(/\.$/, "")}. ` : ""}Your items are held until {order.reservedUntil.toLocaleTimeString("en-GB", { timeZone: "Africa/Lusaka", hour: "2-digit", minute: "2-digit" })}. Try again below, or use another number.</p>
+          <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-muted">{last?.status === "failed" ? `${explainFailure(last.failureReason)} ` : ""}Your items are held until {order.reservedUntil.toLocaleTimeString("en-GB", { timeZone: "Africa/Lusaka", hour: "2-digit", minute: "2-digit" })}. Try again below, or use another number.</p>
           <RetryPayment key={payments.length} token={order.accessToken} phone={displayPhone(last?.payerPhone ?? order.customerPhone)} amount={formatK(order.total)} />
         </>
       ) : order.status === "cancelled" ? (

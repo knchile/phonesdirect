@@ -97,7 +97,7 @@ try {
 
   gw.mode = "failed";
   await page.getByRole("heading", { name: "The payment did not go through." }).waitFor({ timeout: 20_000 });
-  assert.match(await page.innerText("main"), /Insufficient balance/);
+  assert.match(await page.innerText("main"), /above the wallet.s limit/);
   await shot(page, "order-failed");
   gw.mode = "pending";
   await page.getByRole("button", { name: /^Pay K22,100/ }).click();
