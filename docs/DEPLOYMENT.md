@@ -5,7 +5,7 @@
 | Variable | Required | Notes |
 | --- | --- | --- |
 | `DATABASE_URL` | yes | PostgreSQL. On Neon use the pooled connection string. |
-| `SITE_URL` | yes | `https://your-domain`, no trailing slash. Secure cookies, callbacks and search engine indexing depend on `https`. |
+| `SITE_URL` | yes, optional on Vercel until you have a domain | `https://your-domain`, no trailing slash. Secure cookies, callbacks and search engine indexing depend on `https`. |
 | `LIPILA_ENV` | for payments | `sandbox` or `production` |
 | `LIPILA_API_KEY` | for payments | Empty = checkout sends customers to WhatsApp |
 | `LIPILA_WEBHOOK_SECRET` | recommended | Without it webhooks are refused and only status checks confirm payments |
@@ -28,19 +28,13 @@ Vercel is the simplest start. The code runs unchanged on both.
 
 ## Option A: Vercel
 
-1. Create a Neon project in the region closest to your Vercel region. Copy the pooled connection string.
-2. Create a Cloudinary account and copy the three keys.
-3. Import this repository in Vercel and add the variables above.
-4. From your computer, with `.env` pointing at the production database:
+No terminal needed. Each production deployment prepares the database by itself (`scripts/vercel-setup.ts`).
 
-```bash
-npm install
-npm run db:migrate
-npm run db:seed
-npm run admin:create
-```
-
-5. Deploy and connect your domain.
+1. Import this repository in Vercel. Under Settings, Environments, Production, set the production branch to `main`.
+2. **Storage**, create a **Neon** database and connect it to the project. This adds `DATABASE_URL`.
+3. **Settings, Environment Variables**, for Production: `CRON_SECRET`, `ADMIN_EMAIL`, `ADMIN_NAME`, `ADMIN_PASSWORD` (12+ characters), and the three Cloudinary keys.
+4. **Deployments**, redeploy. Tables, categories and the first administrator are created. Sign in at `/admin`, then delete `ADMIN_PASSWORD` from Vercel.
+5. Connect your domain, set `SITE_URL` to it, and redeploy. Until then the `vercel.app` address is used.
 6. **Scheduled checks.** `vercel.json` runs the job once a day, which every plan allows. Unpaid orders should be released sooner, so either change the schedule to `*/10 * * * *` on a paid plan, or have a free scheduler such as cron-job.org request `https://your-domain/api/cron/reconcile` every 10 minutes with the header `Authorization: Bearer <CRON_SECRET>`. A few are also checked each time someone orders.
 
 ## Option B: your own server
@@ -80,4 +74,4 @@ Add to cron: `*/10 * * * * cd /path/to/phonesdirect && npm run -s reconcile`
 
 ## Updating
 
-`npm run db:migrate` before each deploy that changes `drizzle/`. After editing `src/db/schema.ts`, run `npm run db:generate` and commit the new file.
+Vercel applies database changes on each production deployment. On your own server run `npm run db:migrate` before each deploy that changes `drizzle/`. After editing `src/db/schema.ts`, run `npm run db:generate` and commit the new file.

@@ -4,6 +4,7 @@ import { Panel, Title } from "@/components/admin/bits";
 import { ActionForm, ImageField, Text, Toggle } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/auth";
 import { PROVINCES } from "@/lib/constants";
+import { siteUrl } from "@/lib/env";
 import { displayPhone } from "@/lib/phone";
 import { getGateway } from "@/services/payments";
 import { getSettings, getZones } from "@/services/settings";
@@ -13,7 +14,7 @@ export default async function Page() {
   await requireAdmin();
   const [s, zones] = await Promise.all([getSettings(), getZones()]);
   const gw = getGateway();
-  const checks: [string, boolean][] = [["Lipila API key added", !!gw], ["Lipila is live (not sandbox)", gw?.environment === "production"], ["Lipila webhook secret added", !!process.env.LIPILA_WEBHOOK_SECRET], ["Scheduled payment checks secured", (process.env.CRON_SECRET?.length ?? 0) >= 16], ["Photo storage ready", !!process.env.CLOUDINARY_API_SECRET || !process.env.VERCEL], ["Site address uses https", !!process.env.SITE_URL?.startsWith("https://")]];
+  const checks: [string, boolean][] = [["Lipila API key added", !!gw], ["Lipila is live (not sandbox)", gw?.environment === "production"], ["Lipila webhook secret added", !!process.env.LIPILA_WEBHOOK_SECRET], ["Scheduled payment checks secured", (process.env.CRON_SECRET?.length ?? 0) >= 16], ["Photo storage ready", !!process.env.CLOUDINARY_API_SECRET || !process.env.VERCEL], ["Site address uses https", siteUrl().startsWith("https://")]];
   return (
     <>
       <Title>Settings</Title>
