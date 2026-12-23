@@ -33,6 +33,7 @@ export function Footer({ s }: { s: StoreSettings }) {
       <div className="wrap border-t border-line py-6 pr-24 text-xs leading-relaxed text-muted">
         <p>© {new Date().getFullYear()} {s.storeName}. Prices in Zambian Kwacha (ZMW).</p>
         <p className="mt-1">{s.storeName} is an independent retailer and is not affiliated with or endorsed by Apple Inc. iPhone and Apple are trademarks of Apple Inc.</p>
+        <p className="mt-3">This site is designed and maintained by <a href="https://www.ntangitech.com" target="_blank" rel="noopener" className="link inline-block py-1">Ntangi Technologies</a>.</p>
       </div>
     </footer>
   );
