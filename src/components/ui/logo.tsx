@@ -1,15 +1,15 @@
 import Image from "next/image";
+import { MARK, NAVY, TEAL, WORDS } from "./brand";
 
-export function Logo({ name, logoUrl, inverse }: { name: string; logoUrl?: string; inverse?: boolean }) {
+/** The built-in logo, unless one has been uploaded in the admin settings. */
+export function Logo({ name, logoUrl }: { name: string; logoUrl?: string }) {
   if (logoUrl) return <Image src={logoUrl} alt={name} width={160} height={40} className="h-9 w-auto object-contain" />;
   return (
-    <span className={`inline-flex items-center gap-2.5 text-[17px] font-semibold tracking-tight ${inverse ? "text-white" : "text-ink"}`}>
-      <svg viewBox="0 0 32 32" className="size-8" aria-hidden>
-        <rect width="32" height="32" rx="9" fill={inverse ? "#fff" : "#2a1f5c"} />
-        <rect x="10" y="6" width="12" height="20" rx="3.2" fill="none" stroke={inverse ? "#2a1f5c" : "#fff"} strokeWidth="2" />
-        <path d="M13.4 16h9.6m-3.4-3.6L23.2 16l-3.6 3.6" fill="none" stroke={inverse ? "#2a1f5c" : "#fff"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      {name}
-    </span>
+    <svg viewBox="85 608 2035 800" className="h-10 w-auto" role="img" aria-label={name}>
+      <rect x="85" y="608" width="800" height="800" rx="190" fill={NAVY} />
+      <path d={MARK[0]} fill={TEAL} fillRule="evenodd" />
+      <path d={MARK[1]} fill={TEAL} />
+      <path d={WORDS} fill={NAVY} stroke={NAVY} strokeWidth="4" transform="translate(985 1008) scale(1.4) translate(-808 -996)" />
+    </svg>
   );
 }

@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt = "Phone Direct. Quality iPhones. Direct to You.";
@@ -11,11 +13,13 @@ const phone = (hex: string, right: number, top: number, rotate: string) => (
     </div>
   </div>
 );
-export default function OgImage() {
+export default async function OgImage() {
+  const logo = `data:image/svg+xml;base64,${await readFile(join(process.cwd(), "public/brand/logo-white.svg"), "base64")}`;
   return new ImageResponse(
-    <div style={{ width: "100%", height: "100%", display: "flex", background: "#1b1240", color: "#fff", padding: 80, position: "relative" }}>
+    <div style={{ width: "100%", height: "100%", display: "flex", background: "#100058", color: "#fff", padding: 80, position: "relative" }}>
       <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", width: 600 }}>
-        <div style={{ fontSize: 34, opacity: 0.8 }}>Phone Direct</div>
+        {/* eslint-disable-next-line jsx-a11y/alt-text */}
+        <img src={logo} width={294} height={120} />
         <div style={{ fontSize: 76, lineHeight: 1.05, marginTop: 18, letterSpacing: -2 }}>Quality iPhones. Direct to You.</div>
         <div style={{ fontSize: 28, opacity: 0.75, marginTop: 26 }}>Prices in Kwacha. Airtel Money and MTN MoMo.</div>
       </div>
