@@ -60,6 +60,6 @@ export function QuickForm({ action, values, children, className, confirm, label 
 
 export function ResetLink({ id, phone, action }: { id: string; phone: string; action: (s: State & { link?: string }, f: FormData) => Promise<State & { link?: string }> }) {
   const [s, run] = useActionState(action, {});
-  if (s.link) return <a className="link text-sm" target="_blank" rel="noopener noreferrer" href={`https://wa.me/${phone}?text=${encodeURIComponent(`Use this link within one hour to choose a new Phone Direct password: ${s.link}`)}`}>Send on WhatsApp</a>;
+  if (s.link) return <a className="link text-sm" target="_blank" rel="noopener noreferrer" href={`https://wa.me/${phone}?text=${encodeURIComponent(`Use this link within one hour to choose a new Phones Direct password: ${s.link}`)}`}>Send on WhatsApp</a>;
   return <form action={run}><input type="hidden" name="id" value={id} /><Submit className="link min-h-10 text-sm" confirm="Only send a reset link to the phone number on this account. Create it?">Reset link</Submit></form>;
 }

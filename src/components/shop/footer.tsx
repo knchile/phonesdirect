@@ -7,7 +7,7 @@ export function Footer({ s }: { s: StoreSettings }) {
   const cols: [string, [string, string][]][] = [
     ["Shop", [["All iPhones", "/iphones"], ["Accessories", "/accessories"], ["Special Offers", "/offers"], ["Shopping Bag", "/cart"]]],
     ["Help", [["Track an Order", "/track"], ["Your Account", "/account"], ["Contact Us", "/contact"]]],
-    ["Company", [["About Phone Direct", "/about"], ["Privacy Policy", "/privacy"], ["Terms and Conditions", "/terms"]]],
+    ["Company", [["About Phones Direct", "/about"], ["Privacy Policy", "/privacy"], ["Terms and Conditions", "/terms"]]],
   ];
   const social = [["TikTok", s.tiktokUrl], ["Facebook", s.facebookUrl], ["Instagram", s.instagramUrl]].filter(([, u]) => u);
   return (

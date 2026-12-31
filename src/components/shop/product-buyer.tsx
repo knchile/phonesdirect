@@ -123,7 +123,7 @@ export function ProductBuyer({ product, variants, images, initialId, url, whatsa
             onClick={() => start(async () => { const r = await buyNow(v.id, qty); if (r && !r.ok) toast(r.error, "error"); })}>
             {buying && <LoaderCircle className="size-4 animate-spin" />}Buy Now
           </button>
-          <a className="btn text-[#127a3b] hover:bg-mist" target="_blank" rel="noopener" href={whatsappUrl(whatsapp, `Hello Phone Direct, I would like to ask about the ${label} (${CONDITION_LABEL[v.condition]}).\n${url}?v=${v.id}`)}>
+          <a className="btn text-[#127a3b] hover:bg-mist" target="_blank" rel="noopener" href={whatsappUrl(whatsapp, `Hello Phones Direct, I would like to ask about the ${label} (${CONDITION_LABEL[v.condition]}).\n${url}?v=${v.id}`)}>
             <WhatsAppIcon className="size-5" />{product.kind === "iphone" ? "Ask About This iPhone" : "Ask About This Product"}
           </a>
           <button type="button" className="btn text-muted hover:text-ink" onClick={async () => {

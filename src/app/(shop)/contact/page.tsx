@@ -4,7 +4,7 @@ import { TikTokIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { displayPhone, whatsappUrl } from "@/lib/phone";
 import { getSettings } from "@/services/settings";
 
-export const metadata: Metadata = { title: "Contact Us", description: "Call or WhatsApp Phone Direct on 0964 790 638 about iPhones, orders and delivery in Zambia.", alternates: { canonical: "/contact" } };
+export const metadata: Metadata = { title: "Contact Us", description: "Call or WhatsApp Phones Direct on 0964 790 638 about iPhones, orders and delivery in Zambia.", alternates: { canonical: "/contact" } };
 export default async function Page() {
   const s = await getSettings();
   const rows = [

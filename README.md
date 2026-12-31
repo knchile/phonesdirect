@@ -1,6 +1,6 @@
-# Phone Direct
+# Phones Direct
 
-Online shop for Phone Direct (Zambia): iPhones and accessories, prices in Kwacha, mobile money checkout through **Lipila**, and an admin dashboard for staff.
+Online shop for Phones Direct (Zambia): iPhones and accessories, prices in Kwacha, mobile money checkout through **Lipila**, and an admin dashboard for staff.
 
 - Set up and go live: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 - How payments work, and what must be checked before going live: [docs/PAYMENTS.md](docs/PAYMENTS.md)

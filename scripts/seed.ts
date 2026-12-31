@@ -23,7 +23,7 @@ export async function seedBase() {
     await db.insert(banners).values([
       {
         placement: "hero", title: "Your Next iPhone Starts Here.",
-        body: "Discover the latest Apple iPhones at Phone Direct. Premium devices, great prices and convenient payment options across Zambia.",
+        body: "Discover the latest Apple iPhones at Phones Direct. Premium devices, great prices and convenient payment options across Zambia.",
         ctaLabel: "Shop iPhones", ctaHref: "/iphones", secondaryLabel: "Explore deals", secondaryHref: "/offers",
       },
       { placement: "promo", title: "Upgrade Your iPhone. Upgrade Your Experience.", body: "See which devices are on offer right now.", ctaLabel: "See current offers", ctaHref: "/offers" },

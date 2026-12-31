@@ -4,7 +4,7 @@ const text = (max = 300) => z.string().trim().max(max);
 
 /** Everything an administrator can change without code. Empty = hidden on the site. */
 export const settingsSchema = z.object({
-  storeName: text(60).min(1).default("Phone Direct"),
+  storeName: text(60).min(1).default("Phones Direct"),
   tagline: text(120).default("Quality iPhones. Direct to You."),
   description: text(400).default("Here to save you with quality products."),
   phone: z.string().regex(/^260\d{9}$/).default("260964790638"),
@@ -33,7 +33,7 @@ export const settingsSchema = z.object({
   ]),
 
   aboutText: text(8000).default(
-`Phone Direct is a Zambian phone retailer focused on Apple iPhones and the accessories that go with them. We are here to save you with quality products.
+`Phones Direct is a Zambian phone retailer focused on Apple iPhones and the accessories that go with them. We are here to save you with quality products.
 
 ## How we sell
 Every device is listed with its storage, colour and condition, so you know whether a phone is brand new, refurbished or used before you decide. For used and refurbished devices we show battery health when it applies.
@@ -44,7 +44,7 @@ Orders on this website are paid with Airtel Money or MTN MoMo. An order is only 
 ## Talk to us
 Message us on WhatsApp with any question about a device, or follow us on TikTok to see what has just arrived.
 
-Phone Direct is an independent retailer. iPhone and Apple are trademarks of Apple Inc. We are not affiliated with or endorsed by Apple Inc.`),
+Phones Direct is an independent retailer. iPhone and Apple are trademarks of Apple Inc. We are not affiliated with or endorsed by Apple Inc.`),
   privacyText: text(20000).default(
 `## What we collect
 When you order we collect your name, phone number, delivery details and, if you give it, your email address. When you pay we record the mobile money number used, the amount and the payment reference. We never see or store your mobile money PIN.
@@ -77,9 +77,9 @@ We will contact you on the phone number you give to arrange delivery or collecti
 Contact us as soon as possible if something is wrong with your order. Nothing in these terms limits the rights you have under Zambian law.
 
 ## Trademarks
-iPhone and Apple are trademarks of Apple Inc. Phone Direct is an independent retailer.`),
-  seoTitle: text(70).default("Buy iPhone in Zambia | iPhone Prices in Kwacha | Phone Direct"),
-  seoDescription: text(170).default("Shop iPhones in Zambia at Phone Direct. See prices in Kwacha, compare storage and condition, and pay with Airtel Money or MTN MoMo."),
+iPhone and Apple are trademarks of Apple Inc. Phones Direct is an independent retailer.`),
+  seoTitle: text(70).default("Buy iPhone in Zambia | iPhone Prices in Kwacha | Phones Direct"),
+  seoDescription: text(170).default("Shop iPhones in Zambia at Phones Direct. See prices in Kwacha, compare storage and condition, and pay with Airtel Money or MTN MoMo."),
 });
 
 export type StoreSettings = z.infer<typeof settingsSchema>;

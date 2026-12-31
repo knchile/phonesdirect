@@ -156,7 +156,7 @@ export async function startPayment(orderId: string, method: PaymentMethod, payer
     reference: payment.row.reference,
     amount: payment.row.amount,
     phone: payerPhone,
-    narration: `Phone Direct ${payment.number}`,
+    narration: `Phones Direct ${payment.number}`,
     callbackUrl: base.startsWith("https://") ? `${base}/api/webhooks/lipila` : undefined,
   });
   await applyResult(payment.row.id, result, "initiate");

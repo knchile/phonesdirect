@@ -10,7 +10,7 @@ export function AdminNav({ name }: { name: string }) {
   const path = usePathname();
   return (
     <aside className="border-b border-line bg-white lg:fixed lg:inset-y-0 lg:w-60 lg:border-r lg:border-b-0">
-      <div className="flex items-center justify-between px-5 py-4 lg:block lg:py-6"><p className="font-semibold">Phone Direct <span className="font-normal text-muted">Admin</span></p><p className="text-[13px] text-muted lg:mt-1">{name}</p></div>
+      <div className="flex items-center justify-between px-5 py-4 lg:block lg:py-6"><p className="font-semibold">Phones Direct <span className="font-normal text-muted">Admin</span></p><p className="text-[13px] text-muted lg:mt-1">{name}</p></div>
       <nav aria-label="Admin" className="flex gap-1 overflow-x-auto px-3 pb-3 lg:block lg:space-y-1">
         {LINKS.map(([href, label, Icon]) => {
           const on = href === "/admin" ? path === href : path.startsWith(href);

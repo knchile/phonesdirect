@@ -6,7 +6,7 @@ import { IPHONE_MODELS } from "../src/lib/iphone-models";
 import { seedBase } from "./seed";
 
 /**
- * SAMPLE DATA for development. Prices and stock are placeholders, not Phone Direct's.
+ * SAMPLE DATA for development. Prices and stock are placeholders, not Phones Direct's.
  * Every product is flagged is_sample: it is labelled on the site and cannot be bought with live payments.
  */
 if (process.env.LIPILA_ENV === "production" || process.env.VERCEL_ENV === "production") {
