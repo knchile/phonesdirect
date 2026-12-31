@@ -15,6 +15,13 @@
       "when": 1798723221292,
       "tag": "0001_rename_phones_direct",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798723526649,
+      "tag": "0002_add_price_list",
+      "breakpoints": true
     }
   ]
 }

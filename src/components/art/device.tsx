@@ -67,6 +67,15 @@ function Camera({ art }: { art: string }) {
           <Lens cx={56} cy={55} r={23} /><Lens cx={56} cy={113} r={23} /><Flash cx={116} cy={84} /><Sensor cx={116} cy={113} r={2.6} />
         </>
       );
+    case "dual-pill":
+      return (
+        <>
+          <rect x="24" y="24" width="62" height="152" rx="31" {...plate} />
+          <Lens cx={55} cy={55} r={20} /><Flash cx={55} cy={100} /><Lens cx={55} cy={145} r={20} />
+        </>
+      );
+    case "single":
+      return (<><Lens cx={58} cy={58} r={27} /><Sensor cx={58} cy={104} r={2.6} /><Flash cx={58} cy={124} /></>);
     default:
       return (
         <>
@@ -121,7 +130,7 @@ export function PhoneArt({ art, hex, view = "back", className, title }: { art: s
               <rect x="14" y="14" width="272" height="586" fill={`url(#${id}w)`} />
               <circle cx="252" cy="470" r="190" fill={hex} opacity=".45" /><circle cx="30" cy="560" r="170" fill="#0c0a18" opacity=".45" />
             </g>
-            {["dual-square"].includes(art) ? <path d="M88 14h124c0 18-8 27-24 27h-76c-16 0-24-9-24-27z" fill="#050506" /> : <rect x="108" y="27" width="84" height="25" rx="12.5" fill="#050506" />}
+            {["dual-square", "dual-pill", "single"].includes(art) ? <path d="M88 14h124c0 18-8 27-24 27h-76c-16 0-24-9-24-27z" fill="#050506" /> : <rect x="108" y="27" width="84" height="25" rx="12.5" fill="#050506" />}
             <rect x="104" y="586" width="92" height="4" rx="2" fill="#fff" opacity=".85" />
           </>
         )}
@@ -161,7 +170,7 @@ export function AccessoryArt({ art, hex, className, title }: { art: string; hex:
 }
 
 const ACCESSORIES = ["adapter", "cable", "case", "earbuds"];
-export const ART_KEYS = ["pro-plateau", "air", "dual-vertical", "pro-square", "dual-diagonal", "dual-square", ...ACCESSORIES];
+export const ART_KEYS = ["pro-plateau", "air", "dual-vertical", "pro-square", "dual-diagonal", "dual-square", "dual-pill", "single", ...ACCESSORIES];
 
 export function ProductArt(p: { art: string | null; hex: string | null; view?: "back" | "front"; className?: string; title?: string }) {
   const hex = p.hex ?? "#d9d9de";

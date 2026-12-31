@@ -13,7 +13,7 @@ export default async function Page({ searchParams }: PageProps<"/iphones">) {
   const [products, categories] = await Promise.all([getPublicProducts("iphone"), getCategories()]);
   return (
     <div className="wrap">
-      <PageHead title="Shop iPhones">Every device shows its storage, colour and condition. Prices are in Kwacha.</PageHead>
+      <PageHead title="Shop iPhones">Prices are in Kwacha. Ask us on WhatsApp about the colours and battery health available.</PageHead>
       <nav aria-label="Series" className="-mx-5 mb-8 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0">
         {categories.filter((c) => c.kind === "iphone").map((c) => <Link key={c.id} href={`/iphones/${c.slug}`} className="btn-secondary btn-sm shrink-0">{c.name}</Link>)}
       </nav>

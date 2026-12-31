@@ -154,7 +154,7 @@ export const inventoryMovements = pgTable("inventory_movements", {
   id: serial("id").primaryKey(),
   variantId: uuid("variant_id").notNull().references(() => productVariants.id, { onDelete: "cascade" }),
   delta: integer("delta").notNull(),
-  reason: text("reason").notNull(), // admin_adjustment | order_reserved | order_released
+  reason: text("reason").notNull(), // opening_stock | admin_adjustment | order_reserved | order_released
   orderId: uuid("order_id"),
   adminId: uuid("admin_id"),
   createdAt: createdAt(),

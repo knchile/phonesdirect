@@ -12,7 +12,7 @@ export async function seedBase() {
     { slug: "iphone-16-series", name: "iPhone 16 Series", kind: "iphone" as const, description: "Camera Control and A18 performance." },
     { slug: "iphone-15-series", name: "iPhone 15 Series", kind: "iphone" as const, description: "The first iPhones with USB-C." },
     { slug: "iphone-14-series", name: "iPhone 14 Series", kind: "iphone" as const, description: "A dependable everyday iPhone at a lower price." },
-    { slug: "other-iphones", name: "Other iPhones", kind: "iphone" as const, description: "Earlier models, from iPhone 11 to iPhone 13." },
+    { slug: "other-iphones", name: "Other iPhones", kind: "iphone" as const, description: "Earlier models, from iPhone X to iPhone 13." },
     { slug: "accessories", name: "Apple Accessories", kind: "accessory" as const, description: "Chargers, cables, cases and audio." },
   ].map((c, sort) => ({ ...c, sort }))).onConflictDoNothing();
   // No fees are invented: every province starts as "not served" until the shop sets a price.

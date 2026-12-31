@@ -10,9 +10,9 @@ export type IphoneModel = {
   colours: [name: string, hex: string][]; storage: string[]; specs: Spec[];
 };
 
-const spec = (display: string, chip: string, rear: string, front: string, port: string, extra: Spec[] = []): Spec[] => [
+const spec = (display: string, chip: string, rear: string, front: string, port: string, extra: Spec[] = [], water = "IP68"): Spec[] => [
   { label: "Display", value: display }, { label: "Chip", value: chip }, { label: "Rear camera", value: rear },
-  { label: "Front camera", value: front }, { label: "Connector", value: port }, { label: "Water and dust resistance", value: "IP68" }, ...extra,
+  { label: "Front camera", value: front }, { label: "Connector", value: port }, { label: "Water and dust resistance", value: water }, ...extra,
 ];
 const oled = (inches: string, hz = false) => `${inches}-inch Super Retina XDR OLED${hz ? ", ProMotion up to 120Hz" : ""}`;
 const face: Spec = { label: "Security", value: "Face ID" };
@@ -33,6 +33,8 @@ const C = {
   s12: [["Black", "#25212b"], ["White", "#fbf7f4"], ["Blue", "#043458"], ["Green", "#d8efd5"], ["Purple", "#b7afe6"], ["Red", "#db3b37"]],
   s11p: [["Space Grey", "#535150"], ["Silver", "#ebebe3"], ["Gold", "#fad7bd"], ["Midnight Green", "#4e5851"]],
   s11: [["Black", "#1f2020"], ["White", "#f9f6ef"], ["Green", "#aee1cd"], ["Yellow", "#ffe681"], ["Purple", "#d1cdda"], ["Red", "#ba0c2e"]],
+  xr: [["Black", "#2b2b2d"], ["White", "#f5f4f0"], ["Blue", "#48aee6"], ["Yellow", "#f9d045"], ["Coral", "#ff6e5a"], ["Red", "#b41325"]],
+  x: [["Space Grey", "#4b4b4e"], ["Silver", "#e4e4e2"]],
 } satisfies Record<string, [string, string][]>;
 
 const G = { a: ["128GB", "256GB", "512GB"], b: ["128GB", "256GB", "512GB", "1TB"], c: ["256GB", "512GB", "1TB"] };
@@ -74,6 +76,8 @@ export const IPHONE_MODELS: IphoneModel[] = [
   m("iphone-11-pro-max", "other-iphones", "pro-square", C.s11p, ["64GB", "256GB", "512GB"], spec(oled("6.5"), "A13 Bionic", "12MP Main, 12MP Ultra Wide, 12MP 2x Telephoto", tw, "Lightning")),
   m("iphone-11-pro", "other-iphones", "pro-square", C.s11p, ["64GB", "256GB", "512GB"], spec(oled("5.8"), "A13 Bionic", "12MP Main, 12MP Ultra Wide, 12MP 2x Telephoto", tw, "Lightning")),
   m("iphone-11", "other-iphones", "dual-square", C.s11, ["64GB", "128GB", "256GB"], spec("6.1-inch Liquid Retina HD LCD", "A13 Bionic", "12MP Main, 12MP Ultra Wide", tw, "Lightning")),
+  m("iphone-xr", "other-iphones", "single", C.xr, ["64GB", "128GB", "256GB"], spec("6.1-inch Liquid Retina HD LCD", "A12 Bionic", "12MP Wide", "7MP TrueDepth", "Lightning", [], "IP67"), "iPhone XR"),
+  m("iphone-x", "other-iphones", "dual-pill", C.x, ["64GB", "256GB"], spec("5.8-inch Super Retina HD OLED", "A11 Bionic", "12MP Wide, 12MP 2x Telephoto", "7MP TrueDepth", "Lightning", [], "IP67"), "iPhone X"),
 ];
 
 export const modelBySlug = (slug: string) => IPHONE_MODELS.find((x) => x.slug === slug);
